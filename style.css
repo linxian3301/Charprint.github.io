@@ -62,11 +62,13 @@ body {
 }
 
 .card-right {
-    flex: 1; /* 佔據剩餘所有空間 */
+    flex: 1;
     display: flex;
-    justify-content: flex-start; /* 讓號碼靠左一點，不要貼著邊框 */
+    flex-direction: row; /* 橫向排列兩個碼 */
     align-items: center;
-    padding-left: 20px; /* 增加字與碼之間的間距 */
+    justify-content: flex-start;
+    padding-left: 15px;
+    gap: 10px; /* 綠色碼與藍色碼之間的間距 */
 }
 
 .char {
@@ -78,7 +80,7 @@ body {
     font-family: 'Cascadia Code', 'Consolas', monospace;
     font-weight: 600;
     color: #27ae60;
-    font-size: 1.1rem; 
+    font-size: 1.0rem; 
     background: #ebf9f2;
     padding: 8px 12px;
     border-radius: 5px;
@@ -87,12 +89,20 @@ body {
     width: auto;
 }
 
-/* 響應式調整 */
-@media (max-width: 600px) {
+.unicode {
+    font-family: 'Cascadia Code', monospace;
+    font-weight: 600;
+    color: #3498db; /* 藍色 */
+    font-size: 1.0rem;
+    background: #ebf5fb; /* 淡藍色背景 */
+    padding: 8px 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+/* 響應式微調 */
+@media (max-width: 800px) {
     .results-grid {
-        grid-template-columns: 1fr;
-    }
-    .card {
-        height: 80px;
+        grid-template-columns: 1fr; /* 螢幕不夠寬時改為單列，避免碼位擠壓 */
     }
 }

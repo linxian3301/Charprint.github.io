@@ -63,20 +63,26 @@ function createCard(char, item) {
     const card = document.createElement('div');
     card.className = 'card';
 
-    // 格式化 11 碼
+    // 1. 格式化 11 碼 (綠色碼)
     const rF = String(item.r).padStart(3, '0');
     const cF = String(item.c).padStart(5, '0');
     const sF = String(item.s).padStart(1, '0');
     const nF = String(item.n).padStart(2, '0');
     const combinedCode = `${rF}${cF}${sF}${nF}`;
 
-    // 重點：必須有 card-left 和 card-right 容器
+    // 2. 取得 Unicode 碼位 (藍色碼)
+    // 例如：'天' 轉為 'U+5929'
+    const codePoint = char.codePointAt(0).toString(16).toUpperCase();
+    const unicodeStr = `U+${codePoint}`;
+
+    // 3. 渲染結構：在 card-right 放入兩個 span
     card.innerHTML = `
         <div class="card-left">
             <span class="char">${char}</span>
         </div>
         <div class="card-right">
             <span class="code">${combinedCode}</span>
+            <span class="unicode">${unicodeStr}</span>
         </div>
     `;
     resultsContainer.appendChild(card);
